@@ -72,8 +72,9 @@ ontwikkelronde, zonder vast versienummer of beloofde releasedatum.
 - AYN-compatibiliteit en prestatieclaims worden alleen per bevestigd toestel en
   firmware of op basis van metingen uitgebreid.
 - Publieke documentatie beschrijft de geteste APK. Eerdere volledige releases blijven beschikbaar.
-- Alleen volledige stabiele releases worden gepubliceerd. Beta's en andere
-  pre-releases blijven concepten, tenzij de maintainer later expliciet anders vraagt.
+- Stabiele releases zijn de standaarddownload. Pre-releases mogen publiek worden
+  gepubliceerd, duidelijk als pre-release gemarkeerd (beleid bijgewerkt op 28 november 2026).
+  Privé-testbuilds blijven concepten, zoals regel 41 in `AGENT_INSTRUCTIONS.md` voorschrijft.
 
 Zie het [gebruikersoverzicht](2.5.0.md), de [changelog](../CHANGELOG.md),
 het [featureonderzoek](feature-research-2.5.0.md) en
