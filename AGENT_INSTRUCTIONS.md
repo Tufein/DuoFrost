@@ -197,3 +197,12 @@ This document contains instructions for autonomous coding agents.
 54. Playback capture requires RECORD_AUDIO as well as MediaProjection consent.
     Keep access optional, request it before starting audio capture, and handle denial
     and revocation without opening a microphone route or starting an unwanted service.
+55. 2.6.0 moves to a new production key through APK Signature Scheme v3 key rotation,
+    decided by the maintainer on 2026-11-28 (replacing the 2026-11-18 reinstall plan).
+    A signing lineage links the new key to the 2.1.0 key, so 2.6.0 updates 2.1.0 to
+    2.5.1 in place. Sign every later release with both keys and the same lineage
+    (apksigner sign with --next-signer and --lineage); never delete the 2.1.0 keystore,
+    the new keystore or the lineage file. Keys, passwords and the lineage stay on the
+    maintainer's own machine, never in Git, a cloud session or a CI log. Verify an
+    in-place update from 2.5.1 on a Thor before publishing. This supersedes the same-key
+    wording in items 30 and 38 for 2.6.0 and later. Item 39 still applies to version codes.
