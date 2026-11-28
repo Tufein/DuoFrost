@@ -20,9 +20,9 @@ An independent, open-source continuation of
 
 ## New in 2.6.0
 
-**One-time reinstall:** 2.6.0 is signed with a new release key, so Android cannot
-update 2.5.1 or earlier in place. Export a full backup first; see
-[Install or update](#install-or-update).
+**Updates in place:** 2.6.0 moves to a new release key through Android key rotation,
+so it updates DuoFrost 2.1.0 to 2.5.1 without a reinstall. A full backup first is
+still recommended; see [Install or update](#install-or-update).
 
 - **Guided setup:** a short first-run guide covers permissions and checks each
   LED stick before you enter the app.
@@ -62,16 +62,18 @@ the changes from BiFrost and earlier DuoFrost versions.
 ## Install or update
 
 1. Export a full backup and keep it outside the app.
-2. If DuoFrost is already installed, uninstall it first (see below). Then download
-   the APK above and open it on your AYN device.
+2. Download the APK above and open it on your AYN device. DuoFrost 2.1.0 to 2.5.1
+   update in place, so presets and settings stay.
 3. Follow the first-run guide, choose a preset and grant only the permissions you need.
 
-**DuoFrost 2.5.1 and earlier need a one-time reinstall.** 2.6.0 is signed with a
-new release key, and Android does not update an app across different signing keys.
-Export a full backup outside the app **before uninstalling**. Uninstall the old
-DuoFrost, install 2.6.0, import your backup and grant the needed permissions again.
-Updates from 2.6.0 onwards update in place. Keep the backup until you have checked
-the result.
+**Key rotation in 2.6.0.** 2.6.0 is signed with a new release key that is linked to
+the previous key (APK Signature Scheme v3 key rotation). Android therefore accepts it
+as an update to DuoFrost 2.1.0 to 2.5.1. Keep the backup until you have checked the
+result.
+
+**Original Version 1 and Version 2 need a one-time reinstall.** They use older keys.
+Export a full backup outside the app **before uninstalling**, then install 2.6.0,
+import your backup and grant the needed permissions again.
 
 The original Version 2 APK retains Android version 1.5.1.
 

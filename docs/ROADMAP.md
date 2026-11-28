@@ -9,9 +9,8 @@ The maintainer's decisions are recorded first, with what each one means for the 
 | Item | State |
 | --- | --- |
 | Latest public release | [2.5.1](https://github.com/Tufein/DuoFrost/releases/tag/v2.5.1), published 2026-10-15. Startup dialog fix for the AYN Thor |
-| `main` | 2.6.0-alpha.4, versionCode 33. A draft test build, not a public release |
-| 2.6.0 stable | [PR #19](https://github.com/Tufein/DuoFrost/pull/19), versionCode 34. Open and not merged. Needs the changes in decision 1, then the Thor checks |
-| Dependabot | PRs #9 to #18 are open. #12 and #18 fail CI as they are (decision 4) |
+| `main` | 2.6.0, versionCode 34, from [PR #19](https://github.com/Tufein/DuoFrost/pull/19). Not released yet: waits for the rotated, signed APK and the Thor checks |
+| Dependabot | #12 and #18 were combined in [PR #24](https://github.com/Tufein/DuoFrost/pull/24): AGP 9.5.2, Gradle 9.9.1 and built-in Kotlin. #9 to #11 and #13 to #17 are open |
 | Merged 2026-11-28 | [PR #20](https://github.com/Tufein/DuoFrost/pull/20) (`.mailmap`) and [PR #21](https://github.com/Tufein/DuoFrost/pull/21) (OpenCode instructions) |
 | Roadmap release | Tag `roadmap-2026-11-28` points at this roadmap on `main` |
 | Screen readout (v3) | Design note in [docs/screen-readout-v3.md](screen-readout-v3.md). The `ScreenReadoutProbe` experiment is merged (PR #7). The probe result from the Thor is not recorded yet |
@@ -23,11 +22,11 @@ Decided by the maintainer on 2026-11-28. Each one says what it means for the wor
 1. **Signing key for 2.6.0: key rotation, no reinstall.** 2.6.0 will be signed with a new
    key that is linked to the existing release key by a rotation lineage (`apksigner rotate`).
    Users of 2.5.1 and earlier can then update in place, without a backup and reinstall.
-   This changes the current plan in PR #19, so the following must follow:
-   - PR #19 must describe an in-place update in `docs/2.6.0.md`, the README and the CHANGELOG.
-   - Rules 30 and 39 in [AGENT_INSTRUCTIONS.md](../AGENT_INSTRUCTIONS.md) need a new rule
-     for 2.6.0 onwards. PR #19 also adds item 55, which describes the reinstall path.
-   - The Thor must show an in-place update from 2.5.1 to the rotated 2.6.0 APK.
+   What follows from it:
+   - Done in PR #19: `docs/2.6.0.md`, the README and the CHANGELOG describe an in-place
+     update, and item 55 in [AGENT_INSTRUCTIONS.md](../AGENT_INSTRUCTIONS.md) records the
+     rotation and supersedes the same-key wording in items 30 and 38.
+   - Still open: the Thor must show an in-place update from 2.5.1 to the rotated 2.6.0 APK.
    - The existing release keystore is never deleted. Its password and the new key stay on
      the maintainer's machine, outside Git and the cloud.
 

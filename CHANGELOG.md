@@ -2,9 +2,9 @@
 
 ## 2.6.0 — themes, backups and guided setup
 
-Not yet published. Signed with a new release key, so Android cannot update 2.5.1
-or earlier in place. Export a full backup, uninstall the old version, install
-2.6.0 and import the backup. Updates from 2.6.0 onwards update in place.
+Not yet published. Signed with a new release key through key rotation (APK Signature
+Scheme v3), so it updates DuoFrost 2.1.0 to 2.5.1 in place. Original Version 1 and
+Version 2 still need the one-time backup and reinstall.
 
 - **Guided setup:** permissions, a short explanation, six LED checks and a final
   screen before entering the app. Optional access can be enabled later, and the

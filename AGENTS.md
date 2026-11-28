@@ -12,7 +12,7 @@ screen-matching colours, audio-reactive lighting, custom effects, presets and Sm
 Independent GPLv3 continuation of BiFrost (Pollux-MoonBench/Bifrost).
 
 - Package / application id: `io.github.tufein.duofrost` (debug adds `.debug`). Do not change it.
-- Version: `app/build.gradle.kts`, currently 2.6.0-alpha.4 / 33
+- Version: `app/build.gradle.kts`, currently 2.6.0 / 34
 - minSdk 33, targetSdk 36, **JDK 17** (`openjdk@17`)
 - Language: Kotlin, Gradle Kotlin DSL
 
