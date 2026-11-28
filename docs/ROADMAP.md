@@ -2,7 +2,7 @@
 
 Status on 2026-11-28. This plan describes what the repository shows today, what is
 verified, and what still needs a physical AYN Thor. It contains no release dates.
-Decisions the maintainer must make are listed first, so work does not stall on them.
+The maintainer's decisions are recorded first, with what each one means for the work.
 
 ## Where things stand
 
@@ -10,46 +10,65 @@ Decisions the maintainer must make are listed first, so work does not stall on t
 | --- | --- |
 | Latest public release | [2.5.1](https://github.com/Tufein/DuoFrost/releases/tag/v2.5.1), published 2026-10-15. Startup dialog fix for the AYN Thor |
 | `main` | 2.6.0-alpha.4, versionCode 33. A draft test build, not a public release |
-| 2.6.0 stable | [PR #19](https://github.com/Tufein/DuoFrost/pull/19), versionCode 34. Open and not merged. Waits for the signed APK and the Thor checks |
-| Dependabot | PRs #9 to #18 are open: GitHub Actions, androidx, the Gradle wrapper and the Android build plugin |
-| Other drafts | [PR #20](https://github.com/Tufein/DuoFrost/pull/20) adds `.mailmap`. [PR #21](https://github.com/Tufein/DuoFrost/pull/21) adds OpenCode instructions |
+| 2.6.0 stable | [PR #19](https://github.com/Tufein/DuoFrost/pull/19), versionCode 34. Open and not merged. Needs the changes in decision 1, then the Thor checks |
+| Dependabot | PRs #9 to #18 are open. #12 and #18 fail CI as they are (decision 4) |
+| Merged 2026-11-28 | [PR #20](https://github.com/Tufein/DuoFrost/pull/20) (`.mailmap`) and [PR #21](https://github.com/Tufein/DuoFrost/pull/21) (OpenCode instructions) |
+| Roadmap release | Tag `roadmap-2026-11-28` points at this roadmap on `main` |
 | Screen readout (v3) | Design note in [docs/screen-readout-v3.md](screen-readout-v3.md). The `ScreenReadoutProbe` experiment is merged (PR #7). The probe result from the Thor is not recorded yet |
 
-## Decisions for the maintainer
+## Decisions
 
-1. **Signing key for 2.6.0.** [docs/2.6.0.md](2.6.0.md) in PR #19 says 2.6.0 is signed
-   with a new release key, so users must export a backup, uninstall, install and import.
-   Rules 30 and 39 in [AGENT_INSTRUCTIONS.md](../AGENT_INSTRUCTIONS.md) say upgrades keep
-   the same key. Confirm the choice, then update those rules so they match.
-2. **Pre-release policy.** [roadmap-2.5.0.md](roadmap-2.5.0.md) says only stable releases
-   are published. The `v2.6.0-alpha.4-main` source pre-release was published on
-   2026-11-23. Keep it as a pre-release, or change it back to a draft?
-3. **Drafts #20 and #21.** `.mailmap` only changes how Git shows author names. PR #21
-   adds `AGENTS.md`, which overlaps `AGENT_INSTRUCTIONS.md`. Choose one instruction file
-   for agents before merging it.
-4. **Dependabot major versions.** The Android Gradle Plugin update (#12) and the Gradle
-   9.9.1 wrapper (#18) change the build toolchain. Merge them only after the release
-   build and lint pass on the maintainer's machine. Action bumps can merge once CI is
-   green on each PR.
+Decided by the maintainer on 2026-11-28. Each one says what it means for the work.
+
+1. **Signing key for 2.6.0: key rotation, no reinstall.** 2.6.0 will be signed with a new
+   key that is linked to the existing release key by a rotation lineage (`apksigner rotate`).
+   Users of 2.5.1 and earlier can then update in place, without a backup and reinstall.
+   This changes the current plan in PR #19, so the following must follow:
+   - PR #19 must describe an in-place update in `docs/2.6.0.md`, the README and the CHANGELOG.
+   - Rules 30 and 39 in [AGENT_INSTRUCTIONS.md](../AGENT_INSTRUCTIONS.md) need a new rule
+     for 2.6.0 onwards. PR #19 also adds item 55, which describes the reinstall path.
+   - The Thor must show an in-place update from 2.5.1 to the rotated 2.6.0 APK.
+   - The existing release keystore is never deleted. Its password and the new key stay on
+     the maintainer's machine, outside Git and the cloud.
+
+2. **Pre-release policy: changed.** Pre-releases may be published, clearly marked as
+   pre-releases. Stable releases stay the default download. Private test APKs stay on draft
+   releases (rule 41). The policy text in [roadmap-2.5.0.md](roadmap-2.5.0.md) is updated to
+   match. The existing `v2.6.0-alpha.4-main` pre-release stays published.
+
+3. **PR #20 and PR #21: merged.** `.mailmap` only changes how Git shows author names.
+   `AGENTS.md` is an overview that points to `AGENT_INSTRUCTIONS.md` and does not repeat its
+   rules. Its version line (`2.6.0-alpha.4 / 33`) goes stale with every release, so update it
+   or remove it at release time.
+
+4. **Dependabot #12 and #18: they must be merged together.** On their own, both fail CI:
+   - #12 (Android Gradle Plugin 9.5.2) needs Gradle 9.6.0 or newer. `main` uses 8.13.
+   - #18 (Gradle 9.9.1) breaks the Android Gradle Plugin 8.13.2 on `main`, which uses
+     Gradle internal APIs that Gradle 9.6.0 removed.
+
+   Together they form one toolchain change. CI runs only the unit tests and the debug
+   build, so the release build and lint still have to run on the maintainer's machine.
 
 ## Next steps
 
 ### 1. Ship 2.6.0 (maintainer, on a local machine)
 
-- Settle decision 1.
-- Run the unit tests, `assembleRelease` and `lintRelease` with JDK 17. Sign the APK with
-  the release key. The key stays outside Git and the cloud.
-- Test on an AYN Thor: fresh install, backup export and import, the theme editor,
-  preset transitions, the scene simulator, the onboarding LED checks and the screen
-  readout test. Record the firmware and each check that was actually run in
-  `docs/2.6.0.md`, replacing the placeholder.
-- Merge PR #19. Create the draft release, upload the APK and checksums, verify the
-  digests, then publish the stable release.
+- Create the rotated signing setup from decision 1. Check the exact flags with
+  `apksigner rotate --help` and `apksigner sign --help` before running them.
+- Update PR #19 for the in-place update path (decision 1), then run the unit tests,
+  `assembleRelease` and `lintRelease` with JDK 17.
+- Test on an AYN Thor: an in-place update from 2.5.1, backup export and import, the theme
+  editor, preset transitions, the scene simulator, the onboarding LED checks and the screen
+  readout test. Record the firmware and each check that was actually run in `docs/2.6.0.md`,
+  replacing the placeholder.
+- Merge PR #19. Create the draft release, upload the APK and checksums, verify the digests,
+  then publish the stable release.
 
 ### 2. Keep the PR queue small
 
-- Triage the Dependabot PRs each week, following decision 4.
-- Close or merge #20 and #21 after decision 3.
+- Dependabot #12 and #18 follow decision 4.
+- Review the remaining Dependabot PRs one at a time: the GitHub Actions bumps (#9 to #11,
+  #13, #14) and the androidx bumps (#15 to #17). Merge each only after its own CI is green.
 
 ### 3. Screen readout v3 (gated by measurements)
 
@@ -96,7 +115,8 @@ notification lighting. Each needs a design note and a measured gate before any c
 - **Regression rules:** each regression gets a rule in `AGENT_INSTRUCTIONS.md` and a test
   where possible.
 - **Documentation:** `CHANGELOG.md` for every version, `technical.md` for implementation
-  detail, and `docs/` for release notes and designs.
+  detail, and `docs/` for release notes and designs. `AGENTS.md` carries a version line
+  that must be updated or removed at each release.
 - **Licence and credits:** keep `LICENSE`, `CREDITS.md` and the BiFrost attribution.
   Keep the Git history intact and do not rewrite it.
 - **Upstream:** fork-specific identifiers (`io.github.tufein.duofrost`) stay out of
@@ -105,12 +125,12 @@ notification lighting. Each needs a design note and a measured gate before any c
 ## Release process
 
 1. Set `versionName` and `versionCode` in source before signing. The version code must
-   exceed every earlier production-signed build (rules 30 and 39).
+   exceed every earlier production-signed build (rules 30 and 39, with decision 1 applied).
 2. Merge through a pull request with CI green.
 3. Build, sign and test on a device (see step 1 above).
 4. Create a draft release, upload the signed APK and checksums, and verify the digests.
-5. Publish only stable releases. Pre-releases and debug builds stay drafts unless the
-   maintainer decides otherwise.
+5. Stable releases are the default. Pre-releases are allowed when marked as pre-releases
+   (decision 2). Private test builds stay on draft releases.
 6. Keep earlier release archives. A published APK is never replaced; a fix gets a new
    version.
 
@@ -121,6 +141,7 @@ notification lighting. Each needs a design note and a measured gate before any c
 - Audio capture permission flows on Android 13 and 14+.
 - Automatic backup folders on real storage providers.
 - The privilege route for screen readout (`PServerBinder` user, Shizuku).
+- An in-place update from 2.5.1 to a rotated 2.6.0 APK (decision 1).
 
 ## Not promised
 
