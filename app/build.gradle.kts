@@ -89,7 +89,7 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.16.1")
     // Real org.json on the JVM test classpath (Android's is a throwing stub),
     // so plugin-catalogue parsing can be unit-tested.
-    testImplementation("org.json:json:20240303")
+    testImplementation("org.json:json:20260814")
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }
